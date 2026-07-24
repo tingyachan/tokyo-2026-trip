@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Tokyo 2026｜團體旅行助手 V4</title>
+<style>
+:root{--ink:#111827;--muted:#667085;--bg:#f5f6fa;--card:#fff;--line:#e6e8ee;--pink:#e11d48;--blue:#2563eb;--green:#059669;--amber:#d97706;--red:#dc2626;--r:20px;--shadow:0 10px 28px rgba(17,24,39,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",sans-serif;padding-bottom:92px}a{text-decoration:none;color:inherit}button,input,textarea,select{font:inherit}
+.hero{color:#fff;padding:calc(20px + env(safe-area-inset-top)) 18px 28px;background:radial-gradient(circle at 90% 0,rgba(225,29,72,.48),transparent 40%),radial-gradient(circle at 0 70%,rgba(37,99,235,.35),transparent 45%),#111827;border-radius:0 0 32px 32px}.wrap{max-width:1100px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.1em;opacity:.72}h1{font-size:34px;line-height:1.08;margin:8px 0}.hero p{opacity:.82;margin:0;line-height:1.6}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{padding:12px 7px;text-align:center;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.09);border-radius:16px}.stat b{font-size:21px;display:block}.stat span{font-size:11px;opacity:.72}
+main{max-width:1100px;margin:auto;padding:16px}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-4px}.quick a,.quick button{display:flex;gap:9px;align-items:center;border:0;background:#fff;padding:14px;border-radius:16px;box-shadow:var(--shadow);font-weight:750;cursor:pointer}.section{margin-top:28px}.head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}.head h2{margin:0;font-size:22px}.head small{color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}.pad{padding:17px}.grid{display:grid;gap:13px}.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:7px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:99px;padding:10px 14px;font-weight:750;color:var(--muted);cursor:pointer}.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}.panel{display:none}.panel.on{display:block}
+.today{padding:17px;background:linear-gradient(135deg,#111827,#263449);color:#fff}.today h3{margin:0 0 6px}.today p{margin:0;opacity:.82;line-height:1.55}.today-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.today-item{padding:11px;border:1px solid rgba(255,255,255,.13);border-radius:14px;background:rgba(255,255,255,.07)}.today-item small{display:block;opacity:.65;margin-bottom:3px}.today-item b{font-size:14px}
+.daytitle{padding:17px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#fff,#f8fafc)}.daytitle h3{margin:0 0 5px}.daytitle p{margin:0;color:var(--muted);font-size:14px}.timeline{padding:4px 17px 16px}.stop{position:relative;padding:15px 0 15px 32px;border-bottom:1px dashed var(--line)}.stop:last-child{border:0}.stop:before{content:"";position:absolute;left:7px;top:22px;width:10px;height:10px;background:var(--pink);border-radius:50%;box-shadow:0 0 0 5px rgba(225,29,72,.1)}.time{font-size:12px;font-weight:850;color:var(--pink)}.stop h4{font-size:16px;margin:3px 0 5px}.stop p{font-size:14px;color:var(--muted);line-height:1.58;margin:0}.route{margin-top:9px;padding:10px 12px;background:#f8fafc;border:1px solid var(--line);border-radius:13px;font-size:13px;line-height:1.7}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.btn{border:1px solid var(--line);background:#f8fafc;padding:8px 11px;border-radius:11px;font-weight:750;font-size:13px;cursor:pointer}.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}.btn.blue{background:var(--blue);color:#fff;border-color:var(--blue)}.btn.red{background:var(--red);color:#fff;border-color:var(--red)}.badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.badge{padding:6px 9px;border-radius:99px;background:#f2f4f7;font-size:12px;color:#344054}
+.info h3{margin:0 0 9px}.info p{margin:5px 0;color:var(--muted);line-height:1.55}.money{font-size:27px;font-weight:850}.money small{font-size:12px;color:var(--muted);font-weight:500}.check label{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.45}.check label:last-child{border:0}.check input{width:18px;height:18px;flex:0 0 auto}.groupbox{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff}.label{font-size:12px;color:var(--muted);margin:0 0 5px}.notice{padding:13px;background:#fff7ed;border:1px solid #fed7aa;border-radius:15px;color:#9a3412;font-size:13px;line-height:1.55}.success{padding:13px;background:#ecfdf3;border:1px solid #a7f3d0;border-radius:15px;color:#065f46;font-size:13px;line-height:1.55}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:650px}.table th,.table td{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}.table th{background:#f8fafc;color:#475467;position:sticky;top:0}.table input,.table select{width:100%;min-width:90px;border:1px solid var(--line);border-radius:9px;padding:8px;background:#fff}.table .small{min-width:60px}.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.kpi div{padding:13px;border-radius:15px;background:#f8fafc;border:1px solid var(--line);text-align:center}.kpi b{display:block;font-size:18px}.kpi span{font-size:11px;color:var(--muted)}
+.expense-row{display:grid;grid-template-columns:1.2fr 1fr .8fr auto;gap:8px;margin-top:9px}.expense-list{margin-top:13px}.expense-item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.expense-item small{color:var(--muted)}.expense-item b{font-size:14px}.journal textarea{min-height:120px}.bottom{position:fixed;z-index:20;left:50%;bottom:10px;transform:translateX(-50%);width:min(94%,680px);display:grid;grid-template-columns:repeat(5,1fr);background:rgba(17,24,39,.95);border-radius:19px;padding:7px;box-shadow:0 12px 28px rgba(0,0,0,.25);backdrop-filter:blur(14px)}.bottom a{color:#fff;text-align:center;font-size:10px;padding:7px 2px}.bottom b{font-size:18px;display:block;margin-bottom:2px}.install{display:none}.hide{display:none!important}
+@media(max-width:620px){.expense-row{grid-template-columns:1fr 1fr}.expense-row button{grid-column:1/-1}.groupbox{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr}.today-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:760px){h1{font-size:44px}.quick{grid-template-columns:repeat(4,1fr)}.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+@media print{.bottom,.quick,.install,.actions button{display:none!important}body{padding:0;background:#fff}.hero{border-radius:0}.card{box-shadow:none;break-inside:avoid}.section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="hero" id="home"><div class="wrap">
+<div class="eyebrow">TOKYO GROUP TRIP · 8 ADULTS</div>
+<h1>Tokyo 2026<br>團體旅行助手 V4</h1>
+<p>2026/09/11–09/15｜已修正 Street Kart 與 SHIBUYA SKY 時間衝突</p>
+<div class="stats"><div class="stat"><b id="count">--</b><span>距離出發</span></div><div class="stat"><b>5</b><span>旅行天數</span></div><div class="stat"><b>8</b><span>同行人數</span></div></div>
+</div></header>
+
+<main>
+<div class="quick">
+<a href="#days">🗓️ 每日行程</a>
+<a href="#leader">👥 團長模式</a>
+<a href="#expenses">💴 共同花費</a>
+<button class="install" id="install">📲 安裝 App</button>
+<button id="shareBtn">↗️ 分享行程</button>
+<button id="printBtn">🖨️ 列印／存 PDF</button>
+<button id="exportBtn">💾 匯出備份</button>
+<label class="card" style="padding:14px;font-weight:750;cursor:pointer">📥 匯入備份<input type="file" id="importFile" accept=".json" hidden></label>
+</div>
+
+<section class="section">
+<div class="head"><div><h2>今日儀表板</h2><small>旅行期間會自動切換當日</small></div></div>
+<article class="card today">
+<h3 id="todayTitle">出發前準備模式</h3>
+<p id="todayText">目前顯示完整行程；出發後會自動選取當天頁面。</p>
+<div class="today-grid">
+<div class="today-item"><small>下一個重點</small><b id="nextPoint">確認票券與護照</b></div>
+<div class="today-item"><small>今日集合</small><b id="dashMeet">尚未設定</b></div>
+<div class="today-item"><small>共同支出</small><b id="dashExpense">¥0</b></div>
+<div class="today-item"><small>預約完成</small><b id="dashTickets">0 / 5</b></div>
+</div>
+</article>
+</section>
+
+<section class="section" id="days">
+<div class="head"><div><h2>每日行程</h2><small>交通、集合與預算整合</small></div></div>
+<div class="tabs">
+<button class="tab on" data-id="d1">Day 1</button><button class="tab" data-id="d2">Day 2</button>
+<button class="tab" data-id="d3">Day 3</button><button class="tab" data-id="d4">Day 4</button>
+<button class="tab" data-id="d5">Day 5</button>
+</div>
+
+<div class="panel on" id="d1"><article class="card"><div class="daytitle"><h3>9/11 五｜成田・淺草・晴空塔</h3><p>抵達日保持彈性，不登晴空塔展望台。</p></div><div class="timeline">
+<div class="stop"><div class="time">12:55</div><h4>成田機場 T2</h4><p>入境、行李、海關與交通準備。</p></div>
+<div class="stop"><div class="time">14:30–16:15</div><h4>前往住宿</h4><p>優先選京成 Access Express 直通都營淺草線，當日依即時班次判斷。</p><div class="route">成田機場 T2 → 京成線／直通都營淺草線 → 本所吾妻橋 → 步行至住宿</div></div>
+<div class="stop"><div class="time">17:00–18:10</div><h4>雷門・仲見世・淺草寺</h4><div class="actions"><a class="btn dark" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Sensoji+Temple">導航</a></div></div>
+<div class="stop"><div class="time">18:15–19:20</div><h4>淺草晚餐</h4><p>多人同行優先選 ROX、EKIMISE 或可訂位的商場餐廳。</p></div>
+<div class="stop"><div class="time">19:30–21:00</div><h4>Solamachi 夜間散步</h4><div class="actions"><a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Tokyo+Solamachi">導航</a></div></div>
+<div class="badges"><span class="badge">8,000–11,000 步</span><span class="badge">估計 ¥4,000–7,000／人</span></div>
+</div></article></div>
+
+<div class="panel" id="d2"><article class="card"><div class="daytitle"><h3>9/12 六｜原宿・澀谷</h3><p>水獺、Nintendo、Street Kart、SHIBUYA SKY。</p><div class="notice" style="margin-top:10px">重要：Street Kart 行程常見約 1.5–2 小時，另需報到核證。訂不到 16:00 前結束的方案，就優先保留 17:00 SHIBUYA SKY。</div></div><div class="timeline">
+<div class="stop"><div class="time">08:00–09:15</div><h4>前往原宿</h4><div class="route">本所吾妻橋 → 地鐵轉乘 → 明治神宮前／原宿</div></div>
+<div class="stop"><div class="time">09:15–10:20</div><h4>原宿散步</h4><p>表參道、竹下通入口與咖啡休息。</p></div>
+<div class="stop"><div class="time">10:45–11:30</div><h4>WAKABAYASHI カワウソ</h4><p>8 人可能分組，出發前再確認當月營業安排。</p><div class="actions"><a class="btn dark" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Wakabayashi+Otter+Harajuku">導航</a></div></div>
+<div class="stop"><div class="time">11:45–12:45</div><h4>前往澀谷＋午餐</h4><p>優先商場餐廳，12:45 前結束，避免壓縮 Kart 報到。</p></div>
+<div class="stop"><div class="time">13:00–15:30/16:00</div><h4>Street Kart／自由組分流</h4><p>A 組約 13:00 報到，行程常見約 1.5–2 小時；B 組先逛 Nintendo TOKYO、Loft／宮下公園。</p><div class="route">參加者：台灣汽車駕照正本＋官方認可日文譯本＋護照正本。只接受能在 16:00 前結束的時段。</div></div>
+<div class="stop"><div class="time">15:40–16:35</div><h4>Nintendo TOKYO</h4><p>Kart 組快速採買皮克敏；自由組可先拍照回報熱門商品並協助保留品項。</p><div class="actions"><a class="btn dark" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Nintendo+TOKYO+Shibuya+PARCO">導航</a></div></div>
+<div class="stop"><div class="time">17:00–18:45</div><h4>SHIBUYA SKY</h4><p>目標為日落前入場；屋頂開放受天候影響。</p><div class="actions"><a class="btn dark" target="_blank" href="https://www.google.com/maps/search/?api=1&query=SHIBUYA+SKY">導航</a></div></div>
+<div class="stop"><div class="time">19:15–20:30</div><h4>澀谷晚餐</h4><p>週六 8 人建議預約。</p></div>
+<div class="badges"><span class="badge">16,000–20,000 步</span><span class="badge">不含購物約 ¥9,000–25,000／人</span></div>
+</div></article></div>
+
+<div class="panel" id="d3"><article class="card"><div class="daytitle"><h3>9/13 日｜豐洲・銀座・東京站</h3><p>室內景點多，雨天也容易調整。</p></div><div class="timeline">
+<div class="stop"><div class="time">09:00–11:15</div><h4>teamLab Planets</h4><p>早場、赤腳涉水；避免拖地長褲與不便活動服裝。</p><div class="actions"><a class="btn dark" target="_blank" href="https://www.google.com/maps/search/?api=1&query=teamLab+Planets+TOKYO+DMM">導航</a></div></div>
+<div class="stop"><div class="time">11:30–12:45</div><h4>豐洲午餐</h4><p>優先 LaLaport 或大座位餐廳。</p></div>
+<div class="stop"><div class="time">13:15–15:15</div><h4>銀座自由活動</h4><p>Ginza Six、三越、UNIQLO、伊東屋。累了可直接縮短。</p></div>
+<div class="stop"><div class="time">16:00–18:30</div><h4>Tokyo Character Street</h4><p>分組逛店，17:50 回指定地標集合。</p><div class="actions"><a class="btn dark" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Tokyo+Character+Street">導航</a></div></div>
+<div class="stop"><div class="time">18:30–20:00</div><h4>東京站晚餐</h4><p>拉麵街、一番街、八重洲地下街；可分桌。</p></div>
+<div class="badges"><span class="badge">14,000–18,000 步</span><span class="badge">不含購物約 ¥8,000–13,000／人</span></div>
+</div></article></div>
+
+<div class="panel" id="d4"><article class="card"><div class="daytitle"><h3>9/14 一｜東京迪士尼樂園</h3><p>正式營運時間與設施維修以出發前官方公告為準。</p></div><div class="timeline">
+<div class="stop"><div class="time">06:00–07:45</div><h4>早餐、出發、排隊</h4><div class="route">住宿 → 地鐵／JR → 舞濱 → 東京迪士尼樂園</div></div>
+<div class="stop"><div class="time">開園後</div><h4>前三順位先決定</h4><p>美女與野獸、小熊維尼、怪獸電力公司等，依當日 Disney App 調整。</p></div>
+<div class="stop"><div class="time">全天</div><h4>設施・遊行・購物</h4><p>午餐避開尖峰，集合點選明確商店或餐廳門口。</p><div class="actions"><a class="btn dark" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Tokyo+Disneyland">導航</a></div></div>
+<div class="badges"><span class="badge">20,000–28,000 步</span><span class="badge">不含門票約 ¥7,000–12,000／人</span></div>
+</div></article></div>
+
+<div class="panel" id="d5"><article class="card"><div class="daytitle"><h3>9/15 二｜築地・成田</h3><p>最遲 10:00 離開住宿區。</p></div><div class="timeline">
+<div class="stop"><div class="time">06:30–07:15</div><h4>整理行李</h4><p>行李留住宿，不帶去築地。</p></div>
+<div class="stop"><div class="time">07:45–08:45</div><h4>築地場外市場早餐</h4><p>分組買壽司、熟食、玉子燒，再集合。</p><div class="actions"><a class="btn dark" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Tsukiji+Outer+Market">導航</a></div></div>
+<div class="stop"><div class="time">09:20–10:00</div><h4>領行李、前往機場</h4><p>抵達成田 T2 目標 11:20–11:45。</p></div>
+<div class="stop"><div class="time">14:10</div><h4>JX801 起飛</h4><p>16:50 抵達桃園 T1。</p></div>
+<div class="badges"><span class="badge">早起日</span><span class="badge">約 ¥4,000–7,000／人</span></div>
+</div></article></div>
+</section>
+
+<section class="section grid three">
+<article class="card pad info"><h3>✈️ 航班</h3><p><b>JX800</b><br>桃園 T1 08:30 → 成田 T2 12:55</p><p><b>JX801</b><br>成田 T2 14:10 → 桃園 T1 16:50</p></article>
+<article class="card pad info"><h3>🏨 住宿</h3><p><b>Calm Asakusa Kaminarimon Gate CLx</b></p><p>1-15-7 Azumabashi, Sumida-ku, Tokyo</p><div class="actions"><a class="btn dark" target="_blank" href="https://www.google.com/maps/search/?api=1&query=1-15-7+Azumabashi+Sumida-ku+Tokyo">導航</a></div></article>
+<article class="card pad info"><h3>💴 規劃預算</h3><div class="money">¥80,000–100,000 <small>／人</small></div><p>不含已付款機票與住宿；購物與 Street Kart 差異較大。</p></article>
+</section>
+
+<section class="section" id="leader">
+<div class="head"><div><h2>團長模式</h2><small>資料只保存在目前裝置，可匯出備份</small></div></div>
+<div class="grid two">
+<article class="card pad">
+<h3>📍 集合卡</h3>
+<div class="groupbox"><div><div class="label">集合時間</div><input class="field save" data-key="meetTime" value="16:40"></div><div><div class="label">集合地點</div><input class="field save" data-key="meetPlace" value="Shibuya Scramble Square 入口"></div></div>
+<div style="margin-top:10px"><div class="label">備註</div><textarea class="field save" data-key="meetNote" rows="3">Street Kart 與自由活動組在此會合，再一起進 SHIBUYA SKY。</textarea></div>
+</article>
+
+<article class="card pad">
+<h3>👥 8 人名單</h3>
+<div class="table-wrap"><table class="table" id="travelerTable">
+<thead><tr><th>旅伴</th><th>護照</th><th>票券</th><th>Kart</th><th>文件</th></tr></thead>
+<tbody></tbody></table></div>
+</article>
+</div>
+</section>
+
+<section class="section" id="expenses">
+<div class="head"><div><h2>共同花費</h2><small>可記錄共同交通、餐費與門票</small></div></div>
+<div class="grid two">
+<article class="card pad">
+<h3>新增支出</h3>
+<div class="expense-row">
+<input class="field" id="expDesc" placeholder="項目，例如：計程車">
+<input class="field" id="expPayer" placeholder="付款人">
+<input class="field" id="expAmount" type="number" min="0" placeholder="日圓">
+<button class="btn blue" id="addExpense">＋ 新增</button>
+</div>
+<div class="kpi" style="margin-top:13px"><div><b id="expTotal">¥0</b><span>共同支出</span></div><div><b id="expPer">¥0</b><span>平均每人</span></div><div><b id="expCount">0</b><span>筆數</span></div></div>
+<div class="expense-list" id="expenseList"></div>
+</article>
+
+<article class="card pad">
+<h3>🧾 費用備註</h3>
+<textarea class="field save" data-key="expenseNote" rows="10" placeholder="例如：Disney 門票由誰先代墊、哪些費用只分給 Street Kart 參加者。"></textarea>
+<div class="notice" style="margin-top:10px">此區是簡易團體記帳，平均值預設除以 8。特殊分攤請寫在備註或使用 Excel 團長管理表。</div>
+</article>
+</div>
+</section>
+
+<section class="section" id="lists">
+<div class="head"><div><h2>預約、購物與行前清單</h2><small>離線也能勾選</small></div></div>
+<div class="grid two">
+<article class="card pad check persist" data-key="tickets"><h3>🎟️ 預約</h3>
+<label><input type="checkbox"><span>東京迪士尼樂園</span></label>
+<label><input type="checkbox"><span>SHIBUYA SKY 日落時段</span></label>
+<label><input type="checkbox"><span>teamLab Planets 早場</span></label>
+<label><input type="checkbox"><span>Street Kart Shibuya</span></label>
+<label><input type="checkbox"><span>澀谷晚餐訂位</span></label>
+</article>
+<article class="card pad check persist" data-key="pikmin"><h3>🌱 皮克敏購物</h3>
+<label><input type="checkbox"><span>玩偶／吊飾</span></label>
+<label><input type="checkbox"><span>花盆或居家小物</span></label>
+<label><input type="checkbox"><span>杯子／餐具</span></label>
+<label><input type="checkbox"><span>文具／貼紙</span></label>
+<label><input type="checkbox"><span>東京店限定品</span></label>
+</article>
+<article class="card pad check persist" data-key="prep"><h3>🧳 行前準備</h3>
+<label><input type="checkbox"><span>Visit Japan Web</span></label>
+<label><input type="checkbox"><span>eSIM／網卡</span></label>
+<label><input type="checkbox"><span>Suica／交通卡</span></label>
+<label><input type="checkbox"><span>8 人護照效期確認</span></label>
+<label><input type="checkbox"><span>下載 Disney Resort App</span></label>
+</article>
+<article class="card pad"><h3>☔ 雨天調整</h3>
+<p>Day 1：縮短淺草戶外段，提早進 Solamachi。</p>
+<p>Day 2：Street Kart 依業者天候安排；SHIBUYA SKY 屋頂可能關閉。</p>
+<p>Day 3：縮短銀座街區，延長商場與東京站。</p>
+<div class="notice">票券、營業時間、交通班次與天候政策可能變動，出發前需再查官方公告。</div>
+</article>
+</div>
+</section>
+
+<section class="section">
+<div class="head"><div><h2>旅行紀錄</h2><small>回國後也能保留</small></div></div>
+<div class="grid two journal">
+<article class="card pad"><h3>🌟 今日最喜歡</h3><textarea class="field save" data-key="journalFavorite" placeholder="景點、餐廳、瞬間……"></textarea></article>
+<article class="card pad"><h3>🛍️ 今天買了什麼</h3><textarea class="field save" data-key="journalShopping" placeholder="皮克敏、角色商品、伴手禮……"></textarea></article>
+<article class="card pad"><h3>🍜 今天最好吃</h3><textarea class="field save" data-key="journalFood" placeholder="店名、餐點、想再吃的理由……"></textarea></article>
+<article class="card pad"><h3>📝 今日回憶</h3><textarea class="field save" data-key="journalMemo" placeholder="記下旅行中的小故事。"></textarea></article>
+</div>
+</section>
+
+<section class="section">
+<div class="head"><div><h2>緊急與實用資訊</h2><small>可離線查看</small></div></div>
+<div class="grid two">
+<article class="card pad info"><h3>🆘 日本緊急電話</h3><p><b>警察：110</b></p><p><b>救護／消防：119</b></p><p>請同時保留旅遊保險與航空公司聯絡資料。</p></article>
+<article class="card pad info"><h3>🗣️ 簡單日文</h3><p>すみません｜不好意思</p><p>この住所までお願いします｜請到這個地址</p><p>8人です｜我們有 8 位</p><p>別々の席でも大丈夫です｜分開坐也可以</p></article>
+</div>
+</section>
+
+<section class="section">
+<div class="head"><div><h2>快速工具</h2><small>需要網路連線</small></div></div>
+<div class="quick">
+<a target="_blank" href="https://www.google.com/maps">📍 Google Maps</a>
+<a target="_blank" href="https://weather.yahoo.co.jp/weather/jp/13/4410.html">🌦️ 東京天氣</a>
+<a target="_blank" href="https://www.google.com/search?q=JPY+TWD">💱 日圓匯率</a>
+<a target="_blank" href="https://translate.google.com/?sl=zh-TW&tl=ja">🗣️ 中日翻譯</a>
+</div>
+</section>
+</main>
+
+<nav class="bottom">
+<a href="#home"><b>🏠</b>首頁</a><a href="#days"><b>🗓️</b>行程</a><a href="#leader"><b>👥</b>團長</a><a href="#expenses"><b>💴</b>花費</a><a href="#lists"><b>✅</b>清單</a>
+</nav>
+
+<script>
+const STORE_PREFIX='tokyo26_';
+const tripDates=['2026-09-11','2026-09-12','2026-09-13','2026-09-14','2026-09-15'];
+const dayTitles=['成田・淺草・晴空塔','原宿・澀谷','豐洲・銀座・東京站','東京迪士尼樂園','築地・成田'];
+const nextPoints=['成田入境與前往住宿','WAKABAYASHI 水獺之家','teamLab Planets','東京迪士尼樂園','築地早餐與機場'];
+
+const dep=new Date('2026-09-11T08:30:00+08:00'),now=new Date(),diff=Math.ceil((dep-now)/86400000);
+document.getElementById('count').textContent=diff>0?diff+'天':'旅途中';
+
+function selectDay(id){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.id===id));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on',x.id===id));
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>selectDay(b.dataset.id));
+
+const todayISO=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Tokyo'});
+const idx=tripDates.indexOf(todayISO);
+if(idx>=0){
+  selectDay('d'+(idx+1));
+  document.getElementById('todayTitle').textContent='Day '+(idx+1)+'｜'+dayTitles[idx];
+  document.getElementById('todayText').textContent='已自動切換到今天的東京行程。';
+  document.getElementById('nextPoint').textContent=nextPoints[idx];
+}
+
+document.querySelectorAll('.persist').forEach(box=>{
+  const checks=[...box.querySelectorAll('input')],key=STORE_PREFIX+box.dataset.key;
+  const saved=JSON.parse(localStorage.getItem(key)||'[]');
+  checks.forEach((c,i)=>{
+    c.checked=!!saved[i];
+    c.onchange=()=>{
+      localStorage.setItem(key,JSON.stringify(checks.map(x=>x.checked)));
+      updateDashboard();
+    };
+  });
+});
+document.querySelectorAll('.save').forEach(el=>{
+  const key=STORE_PREFIX+el.dataset.key;
+  if(localStorage.getItem(key)!==null)el.value=localStorage.getItem(key);
+  el.oninput=()=>{
+    localStorage.setItem(key,el.value);
+    updateDashboard();
+  };
+});
+
+const travelerDefaults=['你','弟弟','妹妹','妹夫','表親','表親的女友','媽媽','媽媽的朋友'];
+const travelerBody=document.querySelector('#travelerTable tbody');
+let travelers=JSON.parse(localStorage.getItem(STORE_PREFIX+'travelers')||'null') ||
+  travelerDefaults.map(name=>({name,passport:false,tickets:false,kart:false,docs:false}));
+function renderTravelers(){
+  travelerBody.innerHTML='';
+  travelers.forEach((t,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td><input data-f="name" data-i="${i}" value="${escapeHtml(t.name)}"></td>
+      <td><input class="small" type="checkbox" data-f="passport" data-i="${i}" ${t.passport?'checked':''}></td>
+      <td><input class="small" type="checkbox" data-f="tickets" data-i="${i}" ${t.tickets?'checked':''}></td>
+      <td><input class="small" type="checkbox" data-f="kart" data-i="${i}" ${t.kart?'checked':''}></td>
+      <td><input class="small" type="checkbox" data-f="docs" data-i="${i}" ${t.docs?'checked':''}></td>`;
+    travelerBody.appendChild(tr);
+  });
+  travelerBody.querySelectorAll('input').forEach(el=>{
+    el.oninput=el.onchange=()=>{
+      const i=+el.dataset.i,f=el.dataset.f;
+      travelers[i][f]=el.type==='checkbox'?el.checked:el.value;
+      localStorage.setItem(STORE_PREFIX+'travelers',JSON.stringify(travelers));
+    };
+  });
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+renderTravelers();
+
+let expenses=JSON.parse(localStorage.getItem(STORE_PREFIX+'expenses')||'[]');
+function renderExpenses(){
+  const list=document.getElementById('expenseList');list.innerHTML='';
+  expenses.forEach((e,i)=>{
+    const div=document.createElement('div');div.className='expense-item';
+    div.innerHTML=`<div><b>${escapeHtml(e.desc)}</b><br><small>付款：${escapeHtml(e.payer||'未填')}</small></div>
+    <div><b>¥${Number(e.amount).toLocaleString()}</b><br><button class="btn red" data-del="${i}">刪除</button></div>`;
+    list.appendChild(div);
+  });
+  list.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{expenses.splice(+b.dataset.del,1);saveExpenses()});
+  const total=expenses.reduce((s,e)=>s+(Number(e.amount)||0),0);
+  document.getElementById('expTotal').textContent='¥'+total.toLocaleString();
+  document.getElementById('expPer').textContent='¥'+Math.round(total/8).toLocaleString();
+  document.getElementById('expCount').textContent=expenses.length;
+  document.getElementById('dashExpense').textContent='¥'+total.toLocaleString();
+}
+function saveExpenses(){localStorage.setItem(STORE_PREFIX+'expenses',JSON.stringify(expenses));renderExpenses()}
+document.getElementById('addExpense').onclick=()=>{
+  const desc=document.getElementById('expDesc').value.trim();
+  const payer=document.getElementById('expPayer').value.trim();
+  const amount=Number(document.getElementById('expAmount').value);
+  if(!desc||!amount)return alert('請輸入項目與金額。');
+  expenses.push({desc,payer,amount,date:new Date().toISOString()});
+  document.getElementById('expDesc').value='';document.getElementById('expPayer').value='';document.getElementById('expAmount').value='';
+  saveExpenses();
+};
+renderExpenses();
+
+function updateDashboard(){
+  const mt=localStorage.getItem(STORE_PREFIX+'meetTime')||'';
+  const mp=localStorage.getItem(STORE_PREFIX+'meetPlace')||'';
+  document.getElementById('dashMeet').textContent=(mt||mp)?`${mt} ${mp}`:'尚未設定';
+  const ticketBox=document.querySelector('[data-key="tickets"]');
+  const c=[...ticketBox.querySelectorAll('input')];
+  document.getElementById('dashTickets').textContent=`${c.filter(x=>x.checked).length} / ${c.length}`;
+}
+updateDashboard();
+
+document.getElementById('printBtn').onclick=()=>window.print();
+document.getElementById('shareBtn').onclick=async()=>{
+  const data={title:'Tokyo 2026 東京五天四夜',text:'東京 8 人團體自由行行程助手',url:location.href};
+  if(navigator.share){try{await navigator.share(data)}catch(e){}}else{navigator.clipboard?.writeText(location.href);alert('網址已複製。')}
+};
+
+document.getElementById('exportBtn').onclick=()=>{
+  const obj={exportedAt:new Date().toISOString(),data:{}};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(STORE_PREFIX))obj.data[k]=localStorage.getItem(k)}
+  const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tokyo_2026_backup.json';a.click();URL.revokeObjectURL(a.href);
+};
+document.getElementById('importFile').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const obj=JSON.parse(await f.text());Object.entries(obj.data||{}).forEach(([k,v])=>localStorage.setItem(k,v));alert('備份匯入完成，頁面將重新整理。');location.reload()}
+  catch(err){alert('無法讀取備份檔。')}
+};
+
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');
+let deferred;const install=document.getElementById('install');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;install.style.display='flex'});
+install.onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;install.style.display='none'};
+</script>
+</body>
+</html>
