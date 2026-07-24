@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Tokyo 2026｜團體旅行助手 V4</title>
+<title>Tokyo 2026｜團體旅行助手 V4.2</title>
 <style>
 :root{--ink:#111827;--muted:#667085;--bg:#f5f6fa;--card:#fff;--line:#e6e8ee;--pink:#e11d48;--blue:#2563eb;--green:#059669;--amber:#d97706;--red:#dc2626;--r:20px;--shadow:0 10px 28px rgba(17,24,39,.08)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",sans-serif;padding-bottom:92px}a{text-decoration:none;color:inherit}button,input,textarea,select{font:inherit}
@@ -28,7 +28,7 @@ main{max-width:1100px;margin:auto;padding:16px}.quick{display:grid;grid-template
 <body>
 <header class="hero" id="home"><div class="wrap">
 <div class="eyebrow">TOKYO GROUP TRIP · 8 ADULTS</div>
-<h1>Tokyo 2026<br>團體旅行助手 V4</h1>
+<h1>Tokyo 2026<br>團體旅行助手 V4.2</h1>
 <p>2026/09/11–09/15｜已修正 Street Kart 與 SHIBUYA SKY 時間衝突</p>
 <div class="stats"><div class="stat"><b id="count">--</b><span>距離出發</span></div><div class="stat"><b>5</b><span>旅行天數</span></div><div class="stat"><b>8</b><span>同行人數</span></div></div>
 </div></header>
@@ -36,7 +36,7 @@ main{max-width:1100px;margin:auto;padding:16px}.quick{display:grid;grid-template
 <main>
 <div class="quick">
 <a href="#days">🗓️ 每日行程</a>
-<a href="#leader">👥 團長模式</a>
+<a href="#leader">👥 旅行管理</a>
 <a href="#expenses">💴 共同花費</a>
 <button class="install" id="install">📲 安裝 App</button>
 <button id="shareBtn">↗️ 分享行程</button>
@@ -120,7 +120,7 @@ main{max-width:1100px;margin:auto;padding:16px}.quick{display:grid;grid-template
 </section>
 
 <section class="section" id="leader">
-<div class="head"><div><h2>團長模式</h2><small>資料只保存在目前裝置，可匯出備份</small></div></div>
+<div class="head"><div><h2>旅行管理</h2><small>資料只保存在目前裝置，可匯出備份</small></div></div>
 <div class="grid two">
 <article class="card pad">
 <h3>📍 集合卡</h3>
@@ -223,7 +223,7 @@ main{max-width:1100px;margin:auto;padding:16px}.quick{display:grid;grid-template
 </main>
 
 <nav class="bottom">
-<a href="#home"><b>🏠</b>首頁</a><a href="#days"><b>🗓️</b>行程</a><a href="#leader"><b>👥</b>團長</a><a href="#expenses"><b>💴</b>花費</a><a href="#lists"><b>✅</b>清單</a>
+<a href="#home"><b>🏠</b>首頁</a><a href="#days"><b>🗓️</b>行程</a><a href="#leader"><b>👥</b>管理</a><a href="#expenses"><b>💴</b>花費</a><a href="#lists"><b>✅</b>清單</a>
 </nav>
 
 <script>
@@ -270,10 +270,20 @@ document.querySelectorAll('.save').forEach(el=>{
   };
 });
 
-const travelerDefaults=['你','弟弟','妹妹','妹夫','表親','表親的女友','媽媽','媽媽的朋友'];
+const oldTravelerDefaults=['你','弟弟','妹妹','妹夫','表親','表親的女友','媽媽','媽媽的朋友'];
+const travelerDefaults=['A','B','C','D','E','F','G','H'];
 const travelerBody=document.querySelector('#travelerTable tbody');
 let travelers=JSON.parse(localStorage.getItem(STORE_PREFIX+'travelers')||'null') ||
   travelerDefaults.map(name=>({name,passport:false,tickets:false,kart:false,docs:false}));
+
+// 已開啟過舊版時，自動把預設稱謂轉成 A–H；若使用者曾自行改名則保留原設定。
+if (
+  travelers.length===8 &&
+  travelers.every((t,i)=>t.name===oldTravelerDefaults[i])
+) {
+  travelers=travelers.map((t,i)=>({...t,name:travelerDefaults[i]}));
+  localStorage.setItem(STORE_PREFIX+'travelers',JSON.stringify(travelers));
+}
 function renderTravelers(){
   travelerBody.innerHTML='';
   travelers.forEach((t,i)=>{
